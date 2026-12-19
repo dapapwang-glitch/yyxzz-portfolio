@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="冯思博的游戏数值策划作品集：从实测、参数建模到误差校验。">
+  <title>冯思博｜游戏数值策划作品集</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="identity" href="#top" aria-label="返回顶部">
+      <span class="identity-name">冯思博</span>
+      <span class="identity-role">NUMERICAL DESIGN</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#case">代表项目</a>
+      <a href="#growth">数据分析</a>
+      <a href="#profile">关于我</a>
+      <a class="nav-download" href="downloads/冯思博-数值策划-20261215.pdf" download>简历 ↓</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <section class="hero shell" id="top">
+    <div class="hero-copy">
+      <p class="overline">2028届 · 信息与计算科学 · 数值策划实习</p>
+      <h1>游戏数值策划<span>作品集</span></h1>
+      <p class="hero-statement">这里是我做过的两个数值项目。数字都从训练营实测开始，能复算的写进了附件，算不了的部分也写出来了。</p>
+      <div class="hero-meta">
+        <span>最早到岗 2027.01 中旬</span>
+        <span>每周 5 天</span>
+        <span>可实习 3 个月</span>
+        <span>可接受异地</span>
+      </div>
+      <div class="hero-actions">
+        <a class="button button-dark" href="#case">查看代表项目 <span>↓</span></a>
+        <a class="button button-light" href="downloads/王者-妲己伤害模型拆解.pdf" download>完整报告 <span>↗</span></a>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <div class="media-label"><span>MODEL / 01</span><span>2026.11</span></div>
+      <img src="assets/xlsx-summary.png" alt="妲己伤害计算器整套伤害汇总表">
+      <figcaption>预测 7366.4 / 实测 7352 / 整套误差 0.20%</figcaption>
+    </figure>
+    <a class="next-section" href="#case"><span>代表项目</span><span>01</span></a>
+  </section>
+
+  <section class="metric-band" aria-label="项目关键数据">
+    <div class="shell metrics">
+      <div><strong>0.20%</strong><span>整套模型误差</span></div>
+      <div><strong>30</strong><span>Excel 定义名称</span></div>
+      <div><strong>6</strong><span>连招顺序验证</span></div>
+      <div><strong>17.5s</strong><span>站桩击杀下界</span></div>
+    </div>
+  </section>
+
+  <section class="section shell" id="case">
+    <header class="section-header">
+      <div class="section-index">01</div>
+      <div>
+        <p class="overline">CASE STUDY · 战斗数值</p>
+        <h2>《王者荣耀》妲己伤害模型拆解</h2>
+      </div>
+      <p class="section-summary">以固定版本、装备和目标为边界，完成测试记录、Excel参数化模型、误差校验与方案推演。</p>
+    </header>
+
+    <div class="brief-grid">
+      <div class="brief-intro">
+        <p class="eyebrow">问题定义</p>
+        <h3>固定 15 级满装、站桩全中，<br>先看伤害到底是多少。</h3>
+        <p>社区里关于妲己超模的说法大多停留在体感。我把条件缩到最小：同一版本、同一套装备、同一个目标还不还手，只算伤害，先不碰超模与否。</p>
+      </div>
+      <ol class="question-list">
+        <li><span>01</span><p>六种连招的伤害排序与量级差异是多少？</p></li>
+        <li><span>02</span><p>相同配置下，回响伤害为什么出现22点差异？</p></li>
+        <li><span>03</span><p>生命15810、法抗715的目标需要几套击杀？</p></li>
+      </ol>
+    </div>
+
+    <div class="process-block">
+      <div class="block-title"><p class="eyebrow">建模流程</p><p>输入、公式和验证分层，参数变化后全表联动。</p></div>
+      <div class="process">
+        <div><span>01</span><strong>记录输入</strong><small>技能数值 / 法强 / 目标属性</small></div>
+        <div><span>02</span><strong>逐段减抗</strong><small>每段先叠层，再结算伤害</small></div>
+        <div><span>03</span><strong>穿透免伤</strong><small>有效法抗与免伤公式</small></div>
+        <div><span>04</span><strong>预测输出</strong><small>技能、回响与整套汇总</small></div>
+        <div><span>05</span><strong>实测校验</strong><small>逐次跳字与误差定位</small></div>
+      </div>
+      <div class="formula">实际伤害 =（基础值 + 法强 × AP系数）×（1 − 免伤）×（1 + 增伤）</div>
+      <p style="margin:12px 0 0;color:var(--soft);font-size:12px">被动先叠减抗再结算、虚无法杖穿透、贤者之书增伤，三项都用单技能实测闭合验证过：无/有虚无法杖两档误差 0.3% / 0.2%。</p>
+    </div>
+
+    <div class="evidence-layout">
+      <figure class="evidence-media">
+        <div class="media-label"><span>EVIDENCE / 模型逐段</span><span>Excel</span></div>
+        <img src="assets/xlsx-ult.png" alt="妲己大招五段伤害模型与实测对照">
+        <figcaption>五段伤害分别记录减抗层数、有效法抗、预测伤害与实测跳字。</figcaption>
+      </figure>
+      <div class="evidence-copy">
+        <p class="eyebrow">核心验证</p>
+        <h3>四个来源，逐项和实测跳字对账。</h3>
+        <div class="validation-list">
+          <div><span>一技能</span><strong>2093.1 / 2091</strong><small>预测 / 实测 · 误差0.10%</small></div>
+          <div><span>二技能</span><strong>1127.3 / 1125</strong><small>预测 / 实测 · 误差0.20%</small></div>
+          <div><span>大招五段</span><strong>3628.1 / 3620</strong><small>预测 / 实测 · 误差0.22%</small></div>
+          <div><span>回响之杖</span><strong>517.8 / 516</strong><small>预测 / 实测 · 误差0.35%</small></div>
+        </div>
+        <p style="margin:14px 0 0;color:var(--soft);font-size:11px">误差 = |预测 − 实测| ÷ 实测。模型参数来自面板数值、技能说明和单技能实测，没有用整套 7352 反推。</p>
+      </div>
+    </div>
+
+    <div class="insight-grid">
+      <article class="insight">
+        <div class="insight-top"><span>发现 A</span><span>六种连招实测</span></div>
+        <h3>大招先手最高，<br>但六种连招最大只差1.6%。</h3>
+        <p>3→2→1 实测 7352，2→3→1 实测 7313，差 39（0.5%）；最低的是 1→3→2 的 7233，和最高差 119（1.6%）。实战里二技能先手，是拿 39 点伤害换 1.5 秒锁头眩晕和命中确定性。</p>
+        <div class="mini-bars" aria-label="六种连招实测伤害">
+          <div><span>3→2→1</span><i><b style="width:100%"></b></i><em>7352</em></div>
+          <div><span>3→1→2</span><i><b style="width:100%"></b></i><em>7352</em></div>
+          <div><span>2→3→1</span><i><b style="width:99.5%"></b></i><em>7313</em></div>
+          <div><span>2→1→3</span><i><b style="width:99%"></b></i><em>7275</em></div>
+          <div><span>1→2→3</span><i><b style="width:98.4%"></b></i><em>7238</em></div>
+          <div><span>1→3→2</span><i><b style="width:98.4%"></b></i><em>7233</em></div>
+        </div>
+      </article>
+      <article class="insight">
+        <div class="insight-top"><span>发现 B</span><span>三场景一致</span></div>
+        <h3>回响对得上几层减抗，<br>看是谁触发的。</h3>
+        <p>小技能触发回响实测494，对上按1层减抗的预测496.3（偏差0.5%），对上2层预测517.8则差4.8%；大招触发实测516，只对得上2层预测517.8（偏差0.4%）。三组测试法强同为1605、目标同为夏侯惇，技能本体误差都在0.3%以内，差异只能来自层数。至于为什么，目前仍是机制猜测，帧级优先级没测。</p>
+        <div class="comparison">
+          <div><small>小技能触发</small><strong>494</strong><span>判定 1 层</span></div>
+          <div><small>大招触发</small><strong>516</strong><span>判定 2 层</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="correction-band">
+    <div class="shell correction-layout">
+      <div class="correction-heading">
+        <p class="overline">ERROR REVIEW · 方法修正</p>
+        <h2>同一套连招，三次测出三个数</h2>
+      </div>
+      <div class="correction-story">
+        <p>最初使用“最大生命−剩余生命”记录伤害，同一连招得到5674、5677和7250；逐次跳字加总却始终为7352。</p>
+        <p>复盘发现冰霜冲击护盾与装备回血在不同结算时点介入。血量差法不可复现，因此弃用，并在最终报告中保留失败记录和修正原因。</p>
+      </div>
+      <div class="correction-data">
+        <div><span>血量差法 / 01</span><strong>5674</strong><small>护盾1581 + 回血约97</small></div>
+        <div><span>血量差法 / 03</span><strong>7250</strong><small>护盾晚触发，仅回血约102</small></div>
+        <div class="correct"><span>逐次跳字法</span><strong>7352</strong><small>三次一致，可复现</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell conclusions">
+    <header class="minor-header">
+      <p class="overline">DECISION NOTES</p>
+      <h2>这些数字说明了什么，没说明什么</h2>
+    </header>
+    <div class="decision-grid">
+      <article>
+        <span class="decision-index">01</span>
+        <h3>单套看大招，循环看一技能</h3>
+        <p>大招占单套伤害49%，但按有效CD折算后，一技能每秒伤害747，高于大招431。只看爆发占比，会误判持续输出来源。</p>
+      </article>
+      <article>
+        <span class="decision-index">02</span>
+        <h3>方案推演，不冒充线上结论</h3>
+        <p><strong>方向A 大招五段均段化</strong>（五段各0.6，总系数3.0不变）：解决二技能被霸体、净化或位移躲掉时，大招裸放前两段就吃掉1749/3628（48%）的问题；首段1149→689（−40%），大招合计+1.0%，一套+0.5%，仍3套17.5秒。衡量指标是二技能未命中时前两段的伤害占比。</p>
+        <p><strong>方向B 一技能加CD、加系数</strong>（面板CD 4→5秒，系数1.2→1.5）：一技能有效CD只有2.8秒，每秒伤害747远高于大招431，要改的是出手太快的持续输出节奏；单次+17.1%，一套+4.9%，长期每秒−6.3%。衡量指标是长期每秒伤害与单次爆发的交换。</p>
+        <p>两者都是模型推演，没有胜率、分段和命中率数据，不直接当作正式平衡结论。</p>
+      </article>
+    </div>
+    <div class="boundary">
+      <div><p class="eyebrow">模型边界</p><h3>当前结果只对应理想测试环境。</h3></div>
+      <ul>
+        <li>未纳入走位、命中率与目标脱离范围。</li>
+        <li>回血、护盾和贪心施法未进入击杀时间模型。</li>
+        <li>大招五段的实际发射间隔仍待补测。</li>
+        <li>结论仅对应游戏版本 v12.1.1.1。</li>
+      </ul>
+    </div>
+    <p style="margin:16px 0 0;color:var(--soft);font-size:11px">17.5 秒算法：（3−1）× 大招有效 CD 8.4 秒 + 点击余量 0.5 秒 + 首段 0.2 秒 = 17.5 秒。从第一套起手计，三套里前两套打满、第三套击杀；不计前摇后摇、回响 CD 和目标回血。</p>
+    <div class="file-actions">
+      <a class="button button-dark" href="downloads/王者-妲己伤害模型拆解.pdf" download>下载完整报告 <span>↓</span></a>
+      <a class="button button-light" href="downloads/妲己伤害计算器.xlsx" download>下载计算器 <span>↓</span></a>
+      <a class="quiet-link" href="downloads/实测-妲己vs夏侯惇.md" download>原始实测记录 →</a>
+    </div>
+  </section>
+
+  <section class="growth-section" id="growth">
+    <div class="shell growth-layout">
+      <figure class="growth-media">
+        <div class="media-label"><span>ANALYSIS / 02</span><span>LINEAR REGRESSION</span></div>
+        <img src="assets/growth-chart.svg" alt="夏侯惇、后羿和妲己的生命成长曲线">
+        <figcaption>实测等级点：1 / 5 / 10 / 15级；连续线为拟合结果。</figcaption>
+      </figure>
+      <div class="growth-copy">
+        <p class="overline">辅助项目 · 数据分析</p>
+        <h2>英雄等级成长曲线</h2>
+        <p>采集三名英雄裸装、无铭文状态下的基础属性，用线性回归拟合成长参数，并将结果用于伤害模型的等级输入。</p>
+        <dl class="slope-list">
+          <div><dt>夏侯惇</dt><dd><strong>305.36</strong><span>生命 / 级</span></dd></div>
+          <div><dt>后羿</dt><dd><strong>13.66</strong><span>物攻 / 级</span></dd></div>
+          <div><dt>妲己</dt><dd><strong>0.00</strong><span>法强 / 级</span></dd></div>
+        </dl>
+        <p class="scope-note"><strong>范围说明：</strong>每条斜率由 4 个等级点直接回归得到（R²≈1.000），只覆盖这 3 名英雄；中间等级、装备及铭文叠加、游戏内部是否分段成长都未验证。</p>
+        <a class="quiet-link" href="downloads/英雄等级成长数据.xlsx" download>下载原始数据与拟合表 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="profile-section shell" id="profile">
+    <header class="section-header profile-header">
+      <div class="section-index">03</div>
+      <div><p class="overline">PROFILE</p><h2>关于我与工作方式</h2></div>
+      <p class="section-summary">数学类专业背景，长期体验MOBA与战斗系统，当前重点补强原创数值设计与可运行原型。</p>
+    </header>
+    <div class="profile-grid">
+      <div class="profile-statement"><p>我习惯先把模糊问题拆成可验证假设，再建立测试口径。比起只给“感觉合理”的答案，我更关注数据来源、公式顺序、误差原因和结论边界。</p></div>
+      <div class="skill-columns">
+        <div><span>数值工具</span><p>Excel参数化表格<br>定义名称与逐段结算<br>误差校验</p></div>
+        <div><span>数据基础</span><p>Python基础脚本<br>线性回归<br>SQL多表查询</p></div>
+        <div><span>游戏理解</span><p>《王者荣耀》7500+场<br>多个赛季荣耀王者<br>战斗与资源交换分析</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="download-section" id="files">
+    <div class="shell download-layout">
+      <div class="download-heading"><p class="overline">FILES & CONTACT</p><h2>完整过程与附件</h2><p>所有附件均保留原始公式、实测记录和局限说明。</p></div>
+      <div class="download-list">
+        <a href="downloads/王者-妲己伤害模型拆解.pdf" download><span>PDF</span><strong>妲己伤害模型完整报告</strong><small>11页</small></a>
+        <a href="downloads/妲己伤害计算器.xlsx" download><span>XLSX</span><strong>参数化伤害计算器</strong><small>3个工作表</small></a>
+        <a href="downloads/英雄等级成长数据.xlsx" download><span>XLSX</span><strong>英雄等级成长数据</strong><small>实测与拟合</small></a>
+        <a href="downloads/冯思博-数值策划-20261215.pdf" download><span>PDF</span><strong>个人简历</strong><small>1页</small></a>
+      </div>
+      <div class="contact-line"><a href="mailto:1427942490@qq.com">1427942490@qq.com</a><a href="tel:+8613084376228">+86 130-8437-6228</a></div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="shell"><span>冯思博 · 游戏数值策划作品集</span><span>数据对应所标注版本，方案推演不代表官方结论。</span></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
+
